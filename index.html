@@ -678,7 +678,7 @@ async function submit(){
   btn.disabled = true; btn.textContent = "Надсилаю...";
   const data = payload();
   try {
-    await post(data);
+    post(data).catch(() => {});
     state.sent = data;
     track("anketa_submit");
     openGift(data);
