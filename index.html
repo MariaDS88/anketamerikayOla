@@ -146,6 +146,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);line-height:1.5;cursor:pointer}
 .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--rose);flex:none}
 .err{font-size:14px;color:#C0504D;min-height:1px}
+.age-fld{margin-bottom:20px}
+textarea.inp{height:auto;min-height:140px;padding:14px 18px;line-height:1.45;resize:vertical;font-family:inherit}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* result */
@@ -300,7 +302,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <ul class="perks">
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span>6 коротких кроків</li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span>7 коротких кроків</li>
           <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span>Гайд у подарунок</li>
           <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>Безкоштовна консультація</li>
         </ul>
@@ -349,8 +351,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="view" id="v-quiz">
     <div class="wrap quiz">
       <div class="qbox" id="qbox">
-        <div class="qtop"><span id="q-count">Крок 1 з 6</span><span id="q-pct">17%</span></div>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="q-bar"><i id="q-fill"></i></div>
+        <div class="qtop"><span id="q-count">Крок 1 з 7</span><span id="q-pct">14%</span></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1" id="q-bar"><i id="q-fill"></i></div>
         <h2 id="q-title"></h2>
         <p class="qsub" id="q-sub"></p>
         <div id="q-body"></div>
@@ -439,7 +441,7 @@ const GUIDE = [["Вмиватися гарячою водою", "Коли на �
    own:true - останній варіант «Свій варіант» з полем для тексту, contact - форма */
 const OWN = "Свій варіант";
 const STEPS = [
- {id:"skin", type:"single", own:true, title:"Яка у тебе шкіра?", sub:"Обери варіант, який найбільше схожий на твою шкіру, або опиши свій.", label:"Тип шкіри",
+ {id:"skin", type:"single", own:true, age:["До 25","25-34","35-44","45-54","55 і більше"], title:"Яка у тебе шкіра?", sub:"Обери свій вік і варіант, який найбільше схожий на твою шкіру, або опиши свій.", label:"Тип шкіри",
   a:["Є відчуття стягнутості і сухості, пори майже не помітні",
      "Шкіра гладенька, не жирна і не суха, невеликі пори в Т-зоні",
      "Шкіра нормальна, інколи з'являється жирність у Т-зоні або сухість на щоках",
@@ -453,6 +455,9 @@ const STEPS = [
      "Прибрати припухлість і темні кола під очима",
      "Отримати рекомендації для чутливої шкіри (купероз, подразнення, лущення)",
      "Зменшити вікові зморшки і підвищити пружність шкіри", OWN]},
+ {id:"use", type:"multi", own:true, ownLabel:"Інше", title:"Що вже є у твоєму догляді?", sub:"Відзнач засоби, якими користуєшся зараз.", label:"Вже використовує",
+  a:["Засіб для очищення","Маска","Тонік","Крем для очей","Засіб, що вирівнює колір обличчя",
+     "Зволожувальний засіб","Засіб з SPF","Основа під макіяж","Сироватки, засоби з ретинолом","Поки нічого з цього", OWN]},
  {id:"want", type:"multi", title:"Які засоби тебе цікавлять?", sub:"Обери те, що хотілося б мати у своєму догляді.", label:"Цікавлять засоби, які",
   a:["М'яко знімають макіяж з очей",
      "Покращують структуру шкіри і роблять пори менш помітними",
@@ -460,19 +465,18 @@ const STEPS = [
      "Підвищують пружність шкіри",
      "Додатково зволожують шкіру обличчя",
      "Зволожують і розгладжують зморшки навколо очей",
-     "Знімають набряклість навколо очей",
+     "Знімають набряки біля очей, зменшують мішки і темні кола під очима",
      "Пом'якшують сухі губи",
      "Вирівнюють тон шкіри і маскують пігментні плями",
      "Допомагають з вуграми і запобігають їх появі",
      "Розгладжують глибокі зморшки",
      "Захищають від сонця"]},
- {id:"use", type:"multi", own:true, ownLabel:"Інше", title:"Що вже є у твоєму догляді?", sub:"Відзнач засоби, якими користуєшся зараз.", label:"Вже використовує",
-  a:["Засіб для очищення","Маска","Тонік","Крем для очей","Засіб, що вирівнює колір обличчя",
-     "Зволожувальний засіб","Засіб з SPF","Основа під макіяж","Поки нічого з цього", OWN]},
  {id:"learn", type:"multi", title:"Чого тобі хотілося б навчитися?", sub:"Можна обрати кілька варіантів.", label:"Хоче навчитися",
   a:["Самостійно правильно підбирати засоби догляду",
      "Скласти профілактичний догляд під свій тип і особливості шкіри",
      "Самостійно вирішувати проблеми шкіри доглядом, без постійних походів до косметолога"]},
+ {id:"body", type:"text", title:"Як ти доглядаєш за тілом, зоною декольте і руками?", sub:"Напиши своїми словами, чим користуєшся. Якщо поки не доглядаєш, так і напиши.", label:"Догляд за тілом, декольте і руками",
+  ph:"Наприклад: після душу крем для тіла, для рук крем взимку, декольте окремо не доглядаю"},
  {id:"contact", type:"contact", title:"Куди тобі написати?", sub:"Останній крок, і гайд твій. Контакти потрібні, щоб я могла зв'язатися з тобою, якщо захочеш консультацію."}
 ];
 
@@ -482,7 +486,7 @@ const HANDLE = {
   "Viber":["Твій номер у Viber","+380","tel"],
   "Telegram":["Твій нік або номер у Telegram","@nickname або +380","text"]
 };
-const state = { step:0, ans:{}, own:{}, contact:{method:"", time:""}, id:"", sent:null };
+const state = { step:0, ans:{}, own:{}, age:"", contact:{method:"", time:""}, id:"", sent:null };
 const $ = id => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -502,8 +506,8 @@ function show(v){
 
 /* ===== Квіз ===== */
 function startQuiz(){
-  state.step = 0; state.ans = {}; state.own = {}; state.contact = {method:"", time:""}; state.id = newId();
-  STEPS.forEach(s => state.ans[s.id] = s.type === "multi" ? [] : null);
+  state.step = 0; state.ans = {}; state.own = {}; state.age = ""; state.contact = {method:"", time:""}; state.id = newId();
+  STEPS.forEach(s => state.ans[s.id] = s.type === "multi" ? [] : (s.type === "text" ? "" : null));
   track("anketa_start");
   show("quiz"); render();
 }
@@ -516,6 +520,7 @@ function render(){
   $("q-pct").textContent = Math.round((i+1)/n*100) + "%";
   $("q-fill").style.width = ((i+1)/n*100) + "%";
   $("q-bar").setAttribute("aria-valuenow", i+1);
+  $("q-bar").setAttribute("aria-valuemax", n);
   $("q-title").textContent = S.title;
   $("q-sub").textContent = S.sub || "";
   $("q-back").style.visibility = i === 0 ? "hidden" : "visible";
@@ -525,7 +530,10 @@ function render(){
   if (S.type === "single" || S.type === "multi"){
     const multi = S.type === "multi";
     const sel = state.ans[S.id];
-    $("q-body").innerHTML = `<div class="opts txt ${multi ? "multi" : ""}" role="${multi ? "group" : "radiogroup"}" aria-labelledby="q-title">
+    $("q-body").innerHTML = `${S.age ? `<div class="fld age-fld"><span class="lbl">Скільки тобі років?</span>
+        <div class="chips" role="radiogroup" data-chips="age">
+          ${S.age.map(m => `<button type="button" class="chip" role="radio" aria-checked="${state.age===m}" data-v="${m}">${m}</button>`).join("")}
+        </div></div><span class="lbl" style="display:block;font-size:14px;font-weight:600;margin-bottom:8px">Тип шкіри</span>` : ""}<div class="opts txt ${multi ? "multi" : ""}" role="${multi ? "group" : "radiogroup"}" aria-labelledby="q-title">
       ${S.a.map((t,k) => {
         const on = multi ? sel.includes(k) : sel === k;
         const txt = (S.own && k === ownIdx(S)) ? (S.ownLabel || OWN) : t;
@@ -534,7 +542,13 @@ function render(){
       </div>
       ${S.own ? `<div class="other ${ownOn(S) ? "on" : ""}" id="own-box"><input class="inp" id="own-inp" type="text" maxlength="200" placeholder="Напиши своїми словами" value="${esc(state.own[S.id]||"")}"></div>` : ""}`;
     if (S.own) $("own-inp").addEventListener("input", e => { state.own[S.id] = e.target.value; e.target.classList.remove("bad"); updateNext(); });
-    $("q-hint").textContent = multi ? "Обери хоча б один варіант" : (S.own ? "Обери відповідь або напиши свою" : "Обери відповідь, наступний крок відкриється сам");
+    $("q-hint").textContent = multi ? "Обери хоча б один варіант" : (S.age ? "Обери вік і тип шкіри" : (S.own ? "Обери відповідь або напиши свою" : "Обери відповідь, наступний крок відкриється сам"));
+    updateNext();
+  }
+  else if (S.type === "text"){
+    $("q-body").innerHTML = `<textarea class="inp" id="txt-inp" maxlength="1000" placeholder="${esc(S.ph||"")}" aria-labelledby="q-title">${esc(state.ans[S.id]||"")}</textarea>`;
+    $("txt-inp").addEventListener("input", e => { state.ans[S.id] = e.target.value; updateNext(); });
+    $("q-hint").textContent = "Напиши кілька слів";
     updateNext();
   }
   else if (S.type === "contact"){
@@ -572,9 +586,12 @@ function updateNext(){
     const sel = state.ans[S.id];
     next.disabled = sel.length === 0 || (ownOn(S) && sel.length === 1 && !(state.own[S.id]||"").trim());
   } else if (S.type === "single"){
-    const show = ownOn(S);
+    const show = ownOn(S) || !!S.age;
     next.style.display = show ? "" : "none";
-    next.disabled = show && !(state.own[S.id]||"").trim();
+    next.disabled = (ownOn(S) && !(state.own[S.id]||"").trim()) || (S.age && (!state.age || state.ans[S.id] === null));
+  } else if (S.type === "text"){
+    next.style.display = "";
+    next.disabled = (state.ans[S.id]||"").trim().length < 2;
   }
 }
 let busy = false;
@@ -583,6 +600,11 @@ $("q-body").addEventListener("click", e => {
   const chip = e.target.closest(".chip");
   if (chip){
     const key = chip.parentElement.dataset.chips;
+    if (key === "age"){
+      state.age = chip.dataset.v;
+      chip.parentElement.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-checked", b.dataset.v === state.age));
+      updateNext(); return;
+    }
     const v = state.contact[key] === chip.dataset.v ? "" : chip.dataset.v;
     state.contact[key] = v;
     chip.parentElement.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-checked", b.dataset.v === v));
@@ -607,7 +629,7 @@ $("q-body").addEventListener("click", e => {
   } else {
     state.ans[S.id] = k;
     $("q-body").querySelectorAll(".opt").forEach(o => o.setAttribute("aria-checked", +o.dataset.k === k));
-    if (k !== ownIdx(S)){
+    if (k !== ownIdx(S) && !S.age){
       if (S.own) $("own-box").classList.remove("on");
       $("q-next").style.display = "none";
       busy = true;
@@ -659,11 +681,12 @@ function validate(){
 function answers(S){
   const pick = k => (S.own && k === ownIdx(S)) ? `${S.ownLabel || OWN}: ${(state.own[S.id]||"").trim() || "не вказано"}` : S.a[k];
   const v = state.ans[S.id];
+  if (S.type === "text") return (v||"").trim() ? [(v||"").trim()] : [];
   if (S.type === "single") return v === null ? [] : [pick(v)];
   return v.map(pick);
 }
 function payload(){
-  const c = state.contact, data = { action:"submit", id:state.id }, sections = [];
+  const c = state.contact, data = { action:"submit", id:state.id, age:state.age || "Не вказано" }, sections = [{title:"Вік", items:[state.age || "Не вказано"]}];
   STEPS.forEach(S => { if (S.type !== "contact"){ const items = answers(S); data[S.id] = items.join("; "); sections.push({title:S.label, items: items.length ? items : ["Не обрано"]}); } });
   let source = new URLSearchParams(location.search).get("utm_source");
   if (!source){ try { source = document.referrer ? new URL(document.referrer).hostname : "direct"; } catch (e) { source = "direct"; } }
